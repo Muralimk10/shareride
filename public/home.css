@@ -1,0 +1,101 @@
+/* Left-aligned, responsive Zen Routes Home screen */
+.uhome{width:100%;max-width:100%;margin:0;padding:18px 0 36px;padding-right:52px}
+@media(min-width:900px){.uhome{max-width:100%;margin:0;padding:28px 24px 44px 0}}
+.uhome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 1. Personalized Greeting */
+.uhome-greet{margin:0 0 20px}
+.ug{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.8px;margin:0 0 6px}
+.ugs{color:var(--d);font-size:15px;margin:0}
+@media(min-width:900px){.ug{font-size:38px}.ugs{font-size:16px}}
+
+/* 2. Car Pool / Bike Pool Segmented Selection Control */
+.pool-seg{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:5px;
+  max-width:380px;
+  width:100%;
+  background:var(--s);
+  border:1px solid var(--l);
+  border-radius:99px;
+  margin:0 0 18px;
+  box-shadow:0 1px 2px rgba(41,45,41,.04);
+}
+.pool-opt{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:99px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--d);
+  background:transparent;
+  transition:background .2s ease,color .2s ease,transform .15s ease,box-shadow .2s ease;
+}
+.pool-opt svg{width:34px;height:18px;flex:none}
+.pool-opt:hover{color:var(--ink)}
+.pool-opt.on{
+  background:var(--card-inv-bg,var(--g));
+  color:var(--card-inv-ink,#fff);
+  box-shadow:0 4px 12px rgba(24,27,24,.14);
+}
+
+/* 3. Wide Ride Search Bar */
+.usearch{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  max-width:860px;
+  padding:16px 14px 16px 20px;
+  border-radius:18px;
+  background:var(--s);
+  border:1.5px solid var(--l);
+  box-shadow:0 1px 2px #1a2e2210,0 10px 28px #1a2e2210;
+  margin:0 0 22px;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+}
+.usearch:hover,.usearch:focus-visible{
+  border-color:var(--sage,#9BAF98);
+  box-shadow:0 4px 18px rgba(155,175,152,.22);
+  transform:translateY(-1px);
+}
+.usearch b{flex:1;font-size:17px;font-weight:600;color:var(--d);text-align:left}
+.usearch span{display:flex;align-items:center;gap:6px;background:var(--gs);color:var(--ga);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.usearch span svg{width:16px;height:16px}
+
+/* 4. Conditional Recent Rides header */
+.home-sec-head{display:flex;align-items:center;justify-content:space-between;max-width:860px;margin:4px 0 8px}
+.home-view-all{font-size:13px;font-weight:700;color:var(--ga);padding:4px 8px;border-radius:8px}
+.home-view-all:hover{background:var(--gs)}
+
+/* 5. Quick Travel Category Tiles */
+.uq{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:8px 0 26px}
+.uq button{display:grid;justify-items:center;gap:8px;font-weight:600;font-size:13px;text-align:center}
+.uq i{width:58px;height:58px;border-radius:18px;background:var(--gs);color:var(--ga);display:grid;place-items:center}
+.uq i svg{width:26px;height:26px}
+
+.uh2{font-size:17px;font-weight:800;margin:8px 0 10px}
+.ul{background:var(--s);border:1px solid var(--l);border-radius:18px;overflow:hidden;max-width:860px}
+.ul button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-bottom:1px solid var(--l)}
+.ul button:last-child{border-bottom:0}
+.ul i{width:38px;height:38px;border-radius:50%;background:var(--gs);color:var(--ga);display:grid;place-items:center;flex:none}
+.ul i svg{width:18px;height:18px}
+.ul div{flex:1;min-width:0}
+.ul b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ul small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ul>button>svg{color:var(--d);width:18px;height:18px}
+
+/* 6. Dedicated "Driving somewhere?" card — preserved theme-dependent styling */
+.upromo{max-width:860px;margin:22px 0 28px;border-radius:20px;padding:20px;background:var(--promo-bg,var(--s));color:var(--promo-ink,var(--ink));border:1px solid var(--promo-border,var(--l));box-shadow:var(--promo-shadow,none);display:flex;align-items:center;gap:14px}
+.upromo>div{flex:1}
+.upromo b{display:block;font-size:19px;line-height:1.25}
+.upromo small{color:var(--promo-sub,var(--d));margin-top:4px}
+.upromo button{background:var(--promo-btn-bg,var(--ink));color:var(--promo-btn-ink,var(--s));border-radius:99px;padding:12px 18px;font-weight:800;white-space:nowrap}
+
+/* Keep legacy header classes unused & clean */
+.uh,.ub,.ua{display:none}

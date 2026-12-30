@@ -1,0 +1,142 @@
+/* Share Ride skin: Zen Routes (Off White, Sand Beige, Sage Green, Charcoal). Loads last. */
+:root,html[data-mode="light"]{
+  color-scheme:light;
+  --bg:#F8F7F2;
+  --s:#FFFFFF;
+  --l:#E9E1D2;
+  --ink:#292D29;
+  --d:#636A63;
+  --g:#14452f;
+  --sage:#9BAF98;
+  --sand:#E9E1D2;
+  --gt:#FFFFFF;
+  --ga:#14452f;
+  --gs:#E9EFE8;
+  --y:#14452f;
+  /* Inverted cards: BLACK in Light Theme */
+  --card-inv-bg:#181B18;
+  --card-inv-ink:#F8F7F2;
+  --card-inv-sub:#B9C0B9;
+  --card-inv-border:#2D332D;
+  --card-inv-hover:#242924;
+  --card-inv-shadow:0 8px 24px rgba(24,27,24,.14);
+  /* Dedicated "Driving somewhere?" card: WHITE in Light Theme */
+  --promo-bg:#FFFFFF;
+  --promo-ink:#292D29;
+  --promo-sub:#636A63;
+  --promo-border:#E9E1D2;
+  --promo-btn-bg:#181B18;
+  --promo-btn-ink:#FFFFFF;
+  --promo-shadow:0 1px 2px rgba(26,46,34,.06),0 10px 28px rgba(26,46,34,.06);
+}
+html[data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#0d1511;
+  --s:#16211b;
+  --l:#26352b;
+  --ink:#eef2ea;
+  --d:#9aa89d;
+  --g:#2f7a56;
+  --sage:#9BAF98;
+  --sand:#E9E1D2;
+  --gt:#FFFFFF;
+  --ga:#8fd0aa;
+  --gs:#1c2b22;
+  --y:#2f7a56;
+  /* Inverted cards: WHITE in Dark Theme */
+  --card-inv-bg:#FFFFFF;
+  --card-inv-ink:#181B18;
+  --card-inv-sub:#5A625A;
+  --card-inv-border:#E5E1D4;
+  --card-inv-hover:#F2F0E8;
+  --card-inv-shadow:0 8px 24px rgba(0,0,0,.28);
+  /* Dedicated "Driving somewhere?" card: BLACK in Dark Theme */
+  --promo-bg:#121412;
+  --promo-ink:#FFFFFF;
+  --promo-sub:#B9C0B9;
+  --promo-border:#2A302B;
+  --promo-btn-bg:#FFFFFF;
+  --promo-btn-ink:#121412;
+  --promo-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+
+/* Inverted card surfaces: BLACK in Light Theme, WHITE in Dark Theme */
+html .promo,
+html .top button.on,
+html .chip.on,
+html .res .bar button.on,
+html .search .round,
+html .act .signin,
+html .uq i,
+html .ul i,
+html .usearch span,
+html .ub i,
+html .res .who i,
+html .ai,
+html .settings-icon,
+html .account-guest-av,
+html .aseg button.on,
+html .acard .av,
+html .theme-badge{
+  background:var(--card-inv-bg)!important;
+  color:var(--card-inv-ink)!important;
+  border-color:var(--card-inv-border)!important;
+  box-shadow:var(--card-inv-shadow);
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+html .uq button:hover i,
+html .ul button:hover i{
+  background:var(--card-inv-hover)!important;
+  border-color:var(--sage)!important;
+  transform:translateY(-2px);
+}
+html .promo small{color:var(--card-inv-sub)!important}
+
+/* primary buttons */
+html .main,html .plan .find,html .mr .panel .main,html .geo .acts .yes{background:var(--card-inv-bg)!important;color:var(--card-inv-ink)!important;border-color:transparent}
+html .plan .find{box-shadow:none}
+
+/* active theme card inside Settings */
+html .theme-opt.active{border-color:var(--sage);background:var(--gs)}
+
+/* desktop sidebar: active item uses inverted card tone with subtle sage accent */
+@media(min-width:900px){
+html #app>nav button.on{background:var(--card-inv-bg)!important;color:var(--card-inv-ink)!important}
+}
+
+/* Dedicated "Driving somewhere?" card — isolated from inverted card rules */
+html .upromo{
+  background:var(--promo-bg)!important;
+  color:var(--promo-ink)!important;
+  border:1px solid var(--promo-border)!important;
+  box-shadow:var(--promo-shadow)!important;
+}
+html .upromo b{color:var(--promo-ink)!important}
+html .upromo small{color:var(--promo-sub)!important}
+html .upromo button{
+  background:var(--promo-btn-bg)!important;
+  color:var(--promo-btn-ink)!important;
+}
+
+/* accent text */
+html em,html .head button,html .wt .addstop,html nav .on,html .big i,html #app>nav .promo2 button{color:var(--ga)!important}
+html .big i,html #app>nav .promo2 button{border-color:var(--ga)!important}
+html .head h2::after{background:var(--sage)}
+html #app>nav::before{color:var(--ga)}
+
+/* sheets and inputs */
+html #sh>div{background:var(--s)}
+html[data-mode="light"] main input,html[data-mode="light"] main select{border-color:var(--l)}
+
+/* soft cards in light mode */
+html[data-mode="light"] .row,html[data-mode="light"] .ride,html[data-mode="light"] .tile,html[data-mode="light"] .res .card,html[data-mode="light"] .big,html[data-mode="light"] .plan .route,html[data-mode="light"] .search,html[data-mode="light"] .promo2{box-shadow:0 1px 2px #1a2e2210,0 10px 28px #1a2e2210}
+html[data-mode="light"] .plan .route{background:linear-gradient(160deg,var(--gs),var(--s))}
+html .res .card:hover,html .plan .popular button:hover,html .search:hover{border-color:var(--g)}
+
+/* splash and logo mark */
+html #sp{background:radial-gradient(circle at 50% 38%,#17402e,#050d09 62%)}
+html #sp .mk{filter:drop-shadow(0 14px 34px #3f946855)}
+html #sp i{background:linear-gradient(90deg,#3f9468,#d6ecde)}
+#gold stop:nth-child(1){stop-color:#d6ecde}
+#gold stop:nth-child(2){stop-color:#8fcaa6}
+#gold stop:nth-child(3){stop-color:#3f9468}

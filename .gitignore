@@ -1,0 +1,15 @@
+node_modules/
+.env
+.vercel
+
+.vercel
+.env*
+
+.wrangler
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+.wrangler/
