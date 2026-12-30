@@ -1,0 +1,395 @@
+/* Mobile-only responsive styles for Android & iOS (max-width: 899px).
+   Loaded with media="(max-width:899px)" so desktop layouts (>=900px) are untouched. */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Use full viewport width across all phones (320px - 899px) and dynamic viewport height for iOS Safari */
+#app {
+  max-width: 100%;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Smooth scrollable content area with iOS/Android safe-area insets */
+#app > main {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    max(16px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    24px
+    max(16px, env(safe-area-inset-left, 0px));
+}
+
+/* Native-style bottom navigation bar on mobile with safe-area bottom inset */
+#app > nav {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-around;
+  border-top: 1px solid var(--l);
+  border-right: 0;
+  background: var(--bg);
+  padding:
+    6px
+    max(4px, env(safe-area-inset-right, 0px))
+    max(8px, env(safe-area-inset-bottom, 0px))
+    max(4px, env(safe-area-inset-left, 0px));
+  z-index: 2;
+}
+#app > nav button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  touch-action: manipulation;
+}
+#app > nav button .ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* Top-right Notification bell respects iPhone notch / status bar */
+#top-bell {
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  width: 42px;
+  height: 42px;
+  touch-action: manipulation;
+}
+
+/* Global rotating car & bike background fills mobile viewport cleanly */
+.global-bg-wrap {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.global-bg-layer {
+  background-position: center center;
+}
+
+/* Homepage mobile spacing: only top greeting reserves space for #top-bell */
+.uhome {
+  width: 100%;
+  max-width: 100%;
+  padding: 4px 0 28px;
+  padding-right: 0;
+}
+.uhome-greet {
+  padding-right: 54px;
+  margin-bottom: 16px;
+}
+.ug {
+  font-size: clamp(24px, 7vw, 32px);
+  line-height: 1.18;
+}
+.ugs {
+  font-size: 14px;
+}
+
+/* Segmented Car Pool / Bike Pool control fits cleanly on small screens */
+.pool-seg {
+  max-width: 100%;
+  width: 100%;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.pool-opt {
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 14px;
+  gap: 6px;
+  touch-action: manipulation;
+}
+.pool-opt svg {
+  width: 30px;
+  height: 16px;
+}
+
+/* Wide search bar mobile fit */
+.usearch {
+  width: 100%;
+  max-width: 100%;
+  padding: 13px 12px 13px 16px;
+  gap: 10px;
+  margin-bottom: 18px;
+  touch-action: manipulation;
+}
+.usearch b {
+  font-size: 15px;
+  min-width: 0;
+}
+.usearch span {
+  padding: 7px 10px;
+  font-size: 12px;
+  flex: none;
+}
+
+/* Quick travel category tiles */
+.uq {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 22px;
+}
+.uq button {
+  font-size: 12px;
+  gap: 6px;
+  min-width: 0;
+  touch-action: manipulation;
+}
+.uq i {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+.uq i svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Popular & Recent route cards */
+.ul,
+.home-sec-head,
+.upromo {
+  max-width: 100%;
+}
+.ul button {
+  min-height: 56px;
+  padding: 12px 14px;
+  gap: 12px;
+  touch-action: manipulation;
+}
+
+/* "Driving somewhere?" card stacks neatly on narrow phones */
+.upromo {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 18px;
+  gap: 12px;
+  margin: 18px 0 20px;
+}
+.upromo button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* Settings & Account pages reserve space only for the top heading beside #top-bell */
+.settings-page,
+.account-guest-wrap,
+.res {
+  width: 100%;
+  max-width: 100%;
+  padding: 4px 0 24px;
+  padding-right: 0;
+}
+.settings-page > h1,
+.account-guest-wrap > h1,
+.res > h1 {
+  padding-right: 54px;
+  font-size: clamp(24px, 6.5vw, 30px);
+}
+.settings-card,
+.account-guest-card {
+  padding: 18px 16px;
+  border-radius: 18px;
+}
+.theme-options {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.theme-opt {
+  min-height: 56px;
+  padding: 14px;
+  touch-action: manipulation;
+}
+
+/* Offer Ride / Account / Activity forms: 16px font prevents iOS Safari auto-zoom on focus */
+input,
+select,
+textarea {
+  font-size: 16px !important;
+  max-width: 100%;
+  min-height: 46px;
+}
+button,
+.main,
+.pill,
+.row,
+.ride {
+  touch-action: manipulation;
+}
+.main {
+  min-height: 48px;
+}
+
+/* Account profile card & segment switch */
+.ap {
+  max-width: 100%;
+}
+.acard {
+  padding: 14px;
+  gap: 12px;
+}
+.acard .av {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+}
+.aseg button {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* Ride search results cards stack cleanly on narrow phones */
+.res .bar {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.res .bar::-webkit-scrollbar {
+  display: none;
+}
+.res .card {
+  grid-template-columns: 1fr auto;
+  gap: 10px 12px;
+  padding: 14px;
+}
+.res .time {
+  border-right: 0;
+  padding-right: 0;
+  grid-column: 1;
+}
+.res .cost {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: flex-end;
+}
+.res .card .who {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--l);
+  padding-top: 10px;
+}
+
+/* Modal sheets (Login, Create Account, Plan Your Ride, Notifications, Ride Details) */
+#sh > div {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px max(22px, env(safe-area-inset-bottom, 0px));
+  border-radius: 22px 22px 0 0;
+}
+#sh:has(.plan) > div,
+#sh:has(.wt) > div {
+  padding:
+    max(16px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+}
+#sh.auth {
+  padding:
+    max(12px, env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+}
+#sh.auth > div {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 24px);
+}
+
+/* Extra-small phones (320px - 374px) */
+@media (max-width: 374px) {
+  #app > nav button {
+    font-size: 10px;
+    padding: 6px 1px;
+  }
+  #app > nav button .ic {
+    width: 20px;
+    height: 20px;
+  }
+  .uq {
+    gap: 6px;
+  }
+  .uq i {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+  .uq button {
+    font-size: 11px;
+  }
+  .upromo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .upromo button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Landscape mobile phones: keep comfortable vertical space */
+@media (max-height: 500px) and (orientation: landscape) {
+  #app > nav {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+  #app > nav button {
+    min-height: 40px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .uhome-greet {
+    margin-bottom: 10px;
+  }
+  .ug {
+    font-size: 24px;
+  }
+}
+
+/* Safe wrapping for any wide inline content or tables */
+img, video, svg {
+  max-width: 100%;
+}
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
