@@ -16,7 +16,7 @@ nav .on{color:var(--y)}
 @media(min-width:900px){
 #app{grid-template-columns:260px 1fr;grid-template-rows:1fr}
 #app>nav{grid-row:1;overflow:auto;background:var(--bg)}
-#app>main{grid-column:2;grid-row:1;padding:0 36px 40px 36px}
+#app>main{grid-column:2;grid-row:1;padding:0 clamp(28px,3.5vw,56px) 48px}
 #app>select{position:absolute!important;top:18px;right:140px;margin:0!important;background:var(--s);border-radius:99px}
 #app>nav::before{content:"📍 Share Ride"}
 #app>nav button.on{background:linear-gradient(90deg,var(--y),color-mix(in srgb,var(--y) 35%,#000));color:#111}
@@ -95,14 +95,14 @@ html[data-mode="dark"] .global-bg-overlay{
 #top-bell:hover{border-color:var(--g);transform:translateY(-1px)}
 #top-bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){
-#top-bell{top:18px;right:24px}
+#top-bell{top:22px;right:clamp(20px,3vw,40px)}
 }
 
 /* Hide standalone language select outside Settings page */
 #app>select[aria-label="Language"]{display:none!important}
 
 /* Settings page */
-.settings-page,.account-guest-wrap{max-width:680px;margin:0 auto;padding-top:18px}
+.settings-page,.account-guest-wrap{width:100%;max-width:1120px;margin:0;padding-top:24px}
 .settings-page h1,.account-guest-wrap h1{font-size:30px;letter-spacing:-.6px;margin:0 0 6px}
 .settings-sub{color:var(--d);margin:0 0 22px;font-size:15px}
 .settings-card,.account-guest-card{background:var(--s);border:1px solid var(--l);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(41,45,41,.04),0 8px 24px rgba(41,45,41,.04)}

@@ -9,7 +9,7 @@
 .top{justify-content:flex-start;margin:0 0 20px}
 .car{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
 .bento{grid-template-columns:repeat(4,1fr)}
-.main{max-width:420px;display:block}
+.main{max-width:520px;display:block}
 .ride,.row,.tile,.box,.big{transition:transform .15s}
 .ride:hover,.tile:hover,.box:hover,.big:hover{transform:translateY(-3px)}
 #sh{align-items:center;justify-content:center}

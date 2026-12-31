@@ -5,16 +5,17 @@
     clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
     pin: 'M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11zM12 8a2 2 0 100 4 2 2 0 000-4z',
     route: 'M5 20L9 4M19 20L15 4M12 6v3M12 12v3M12 18v2',
-    work: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-    bike: 'M6 18a3 3 0 100-6 3 3 0 000 6zM18 18a3 3 0 100-6 3 3 0 000 6zM6 15l3-6h5l4 6M10 9L8 7H6',
-    cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+    women: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',
+    tourist: 'M3 19l6-10 4 6 3-4 5 8H3zM17 5a2 2 0 100 4 2 2 0 000-4z',
+    temple: 'M4 21h16M6 21v-6h12v6M8 15v-4h8v4M10 11V7l2-3 2 3v4M9 7h6',
+    airport: 'M12 3l2 6 7 4v2l-7-2v4l2 2v1l-4-1-4 1v-1l2-2v-4l-7 2v-2l7-4 2-6z',
     arrow: 'M9 6l6 6-6 6'
   };
   const TILES = [
-    ['Outstation', 'route', 'car'],
-    ['Daily rides', 'work', 'car'],
-    ['Bike pool', 'bike', 'bike'],
-    ['Festival trips', 'cal', 'car']
+    { id: 'women-only', title: 'Women Only', sub: 'Travel comfortably with women passengers.', icon: 'women' },
+    { id: 'tourist-trips', title: 'Tourist Trips', sub: 'Explore destinations and share your journey.', icon: 'tourist' },
+    { id: 'temple-trips', title: 'Temple Trips', sub: 'Travel together on spiritual journeys.', icon: 'temple' },
+    { id: 'airport-stations', title: 'Airport & Stations', sub: 'Convenient airport and railway station rides.', icon: 'airport' }
   ];
   const POPULAR = [
     { from: 'Chennai', to: 'Coimbatore', t: 'Chennai to Coimbatore', s: 'Popular route' },
@@ -163,7 +164,14 @@
     if (!m || tab !== 'home') return;
     if (k !== 'car' && k !== 'bike') k = 'car';
 
-    const tiles = TILES.map((t, i) => `<button type="button" data-t="${i}"><i>${S(I[t[1]])}</i>${t[0]}</button>`).join('');
+    const tiles = TILES.map((t, i) => `
+      <button type="button" class="tcat-card" data-t="${i}" data-cat="${t.id}">
+        <span class="tcat-ic" aria-hidden="true">${S(I[t.icon])}</span>
+        <span class="tcat-body">
+          <b>${esc(t.title)}</b>
+          <small>${esc(t.sub)}</small>
+        </span>
+      </button>`).join('');
     const popularHtml = POPULAR.map((r, i) => `<button type="button" data-pi="${i}"><i>${S(I.route)}</i><div><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div>${S(I.arrow)}</button>`).join('');
 
     m.innerHTML = `<div class="uhome">
@@ -189,7 +197,8 @@
     if (searchBtn) searchBtn.onclick = () => where();
     m.querySelectorAll('.uq button').forEach(b => {
       b.onclick = () => {
-        k = TILES[+b.dataset.t][2];
+        const cat = TILES[+b.dataset.t];
+        if (cat) window.selectedTripCategory = { id: cat.id, title: cat.title };
         where();
       };
     });

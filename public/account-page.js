@@ -11,7 +11,7 @@
   };
   const icon = k => `<i class="ai"><svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg></i>`;
   const css = document.createElement('style');
-  css.textContent = `.ap{display:grid;gap:8px;max-width:760px}.ap h3{margin:16px 0 2px;font-size:13px;color:var(--d);text-transform:uppercase;letter-spacing:.6px}
+  css.textContent = `.ap{display:grid;gap:8px;width:100%;max-width:1120px}.ap h3{margin:16px 0 2px;font-size:13px;color:var(--d);text-transform:uppercase;letter-spacing:.6px}
   .ap .row{display:flex;align-items:center;gap:14px;width:100%;margin:0;text-align:left}.ap .row>div{flex:1}
   .ai{width:40px;height:40px;border-radius:12px;background:var(--gs);color:var(--ga);display:grid;place-items:center;flex:none}
   .ai svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

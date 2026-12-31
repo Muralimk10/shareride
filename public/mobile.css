@@ -156,26 +156,33 @@ html, body {
   flex: none;
 }
 
-/* Quick travel category tiles */
+/* Travel category cards: 2 per row on mobile */
 .uq {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   margin: 6px 0 22px;
 }
-.uq button {
-  font-size: 12px;
-  gap: 6px;
-  min-width: 0;
+.uq .tcat-card {
+  padding: 15px 14px;
+  gap: 10px;
+  border-radius: 16px;
   touch-action: manipulation;
 }
-.uq i {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+.uq .tcat-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
 }
-.uq i svg {
-  width: 24px;
-  height: 24px;
+.uq .tcat-ic svg {
+  width: 20px;
+  height: 20px;
+}
+.uq .tcat-body b {
+  font-size: 14px;
+}
+.uq .tcat-body small {
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 /* Popular & Recent route cards */
@@ -343,15 +350,13 @@ button,
     height: 20px;
   }
   .uq {
-    gap: 6px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
-  .uq i {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-  }
-  .uq button {
-    font-size: 11px;
+  .uq .tcat-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px;
   }
   .upromo {
     flex-direction: column;
