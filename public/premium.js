@@ -32,31 +32,33 @@
     from = document.getElementById('f')?.value.trim() || 'Chennai';
     const target = String(dest || 'Coimbatore').trim();
     const picked = document.querySelector('#sb .plan input[type=date]')?.value;
-    const day = picked ? new Date(picked + 'T00:00').toLocaleDateString('en-US', { day: '2-digit' }) + ' ' + new Date(picked + 'T00:00').toLocaleDateString('en-US', { month: 'short' }) : '';
+    const category = window.selectedTripCategory;
+    const day = picked ? new Date(picked + 'T00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : '';
+    if (category?.id === 'women-only' && !me) return msg('Log in required', 'Log in with a Female profile to search Women Only rides. Profile gender is self-reported, not identity verified.');
     to = esc(target);
     let rides;
     try {
-      rides = await api('/api/rides?' + new URLSearchParams({ type: k, from, to: target }));
-    } catch (e) { return msg(esc(e.message)); }
+      rides = await api('/api/rides?' + new URLSearchParams({ type: k, from, to: target, ...(picked ? { date: picked, dateTo: picked } : {}), ...(category?.id ? { category: category.id } : {}) }));
+    } catch (e) { return msg('Search unavailable', esc(e.message)); }
     data[k] = rides.map(r => [esc(r.name), '', r.time, r.price, r.seats + ' seat(s)', r.id]);
     shut();
     const main = document.getElementById('m');
     main.innerHTML = `<div class="res">
       <button class="pill back">Back</button>
       <h1>${esc(from)} <em>&rarr;</em> ${to}</h1>
+      ${category?.title ? `<small>${esc(category.title)}${category.id === "women-only" ? " · Self-reported gender, not identity verified" : ""}</small>` : ""}
       <div class="bar sort"><button data-v="early" class="on">Earliest</button><button data-v="late">Latest</button><button data-v="low">Price: low to high</button><button data-v="high">Price: high to low</button></div>
       <div class="bar slot"><button data-v="any" class="on">Any time</button><button data-v="morning">Morning</button><button data-v="afternoon">Afternoon</button><button data-v="night">Evening / Night</button></div>
       <p class="count"></p><div class="cards"></div></div>`;
     main.scrollTop = 0;
     const q = s => main.querySelector(s);
-    let sort = 'early', slot = 'any', onlyDay = !!day;
+    let sort = 'early', slot = 'any';
     if (day) {
-      q('.slot').insertAdjacentHTML('beforeend', `<button class="day on">Only ${day}</button>`);
-      q('.day').onclick = e => { onlyDay = !onlyDay; e.target.classList.toggle('on', onlyDay); show(); };
+      q('.slot').insertAdjacentHTML('beforeend', `<span class="day">Date: ${esc(day)}</span>`);
     }
     function show() {
       const rows = rides.map((r, i) => ({ r, i }))
-        .filter(x => slots[slot](hour(x.r.time)) && (!onlyDay || x.r.time.startsWith(day)));
+        .filter(x => slots[slot](hour(x.r.time)));
       if (sort === 'late') rows.reverse();
       if (sort === 'low') rows.sort((a, b) => a.r.price - b.r.price);
       if (sort === 'high') rows.sort((a, b) => b.r.price - a.r.price);

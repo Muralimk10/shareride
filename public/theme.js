@@ -266,7 +266,7 @@
 (() => {
   let clientId, script;
   const load = () => script ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = ok; s.onerror = () => { script = null; s.remove(); no() }; document.head.appendChild(s) });
-  const signedIn = async r => { try { me = await api('/api/google', { credential: r.credential }); logged = true; enter(); login = () => { } } catch (e) { const er = $('er'); if (er) er.textContent = e.message || 'Google sign-in is unavailable right now.' } };
+  const signedIn = async r => { try { me = await api('/api/google', { credential: r.credential }); logged = true; enter() } catch (e) { const er = $('er'); if (er) er.textContent = e.message || 'Google sign-in is unavailable right now.' } };
   const hideGoogle = box => {
     if (!box) return;
     const prev = box.previousElementSibling;

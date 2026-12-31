@@ -34,6 +34,7 @@
   where = () => {
     sheet(`<div class="plan">
       <header><button class="back" aria-label="Back">${svg('M19 12H5M11 6l-6 6 6 6')}</button><h2>Plan your ride</h2></header>
+      <div class="trip-category" hidden><b></b><small></small></div>
       <label class="when">${clock}<input type="date" aria-label="Travel date"></label>
       <div class="route">
         <div class="line from"><i></i><input id="f" placeholder="Pickup location" autocomplete="off"><button class="plus" aria-label="Add stop">+</button></div>
@@ -46,6 +47,14 @@
       <button class="main find">Find rides</button>
     </div>`);
     const root = document.querySelector('#sb .plan'), q = s => root.querySelector(s);
+    const category = window.selectedTripCategory;
+    if (category?.title) {
+      q('.trip-category b').textContent = category.title;
+      q('.trip-category small').textContent = category.id === 'women-only'
+        ? 'Matches Female profiles only. Profile gender is self-reported, not identity verified. Log in to search.'
+        : 'Search results will be limited to rides posted in this category.';
+      q('.trip-category').hidden = false;
+    }
     const fields = () => [q('#f'), ...root.querySelectorAll('.stop input'), q('#t')];
     let last = q('#t'), map, layer, turn = 0;
     root.addEventListener('focusin', e => { if (e.target.matches('.line input')) last = e.target; });

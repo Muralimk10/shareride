@@ -12,7 +12,7 @@
     arrow: 'M9 6l6 6-6 6'
   };
   const TILES = [
-    { id: 'women-only', title: 'Women Only', sub: 'Travel comfortably with women passengers.', icon: 'women' },
+    { id: 'women-only', title: 'Women Only', sub: 'For riders with a Female profile.', icon: 'women' },
     { id: 'tourist-trips', title: 'Tourist Trips', sub: 'Explore destinations and share your journey.', icon: 'tourist' },
     { id: 'temple-trips', title: 'Temple Trips', sub: 'Travel together on spiritual journeys.', icon: 'temple' },
     { id: 'airport-stations', title: 'Airport & Stations', sub: 'Convenient airport and railway station rides.', icon: 'airport' }
@@ -63,6 +63,7 @@
 
   function openWith(from, to) {
     if (typeof me !== 'undefined' && me && to) saveUserRecent(me, from, to);
+    window.selectedTripCategory = null;
     where();
     const f = document.getElementById('f'), t = document.getElementById('t');
     if (f && from) f.value = from;
@@ -162,6 +163,7 @@
   function render() {
     const m = document.getElementById('m');
     if (!m || tab !== 'home') return;
+    window.selectedTripCategory = null;
     if (k !== 'car' && k !== 'bike') k = 'car';
 
     const tiles = TILES.map((t, i) => `
@@ -194,7 +196,7 @@
 
     bindModeButtons(m);
     const searchBtn = document.getElementById('home-search-bar');
-    if (searchBtn) searchBtn.onclick = () => where();
+    if (searchBtn) searchBtn.onclick = () => { window.selectedTripCategory = null; where(); };
     m.querySelectorAll('.uq button').forEach(b => {
       b.onclick = () => {
         const cat = TILES[+b.dataset.t];

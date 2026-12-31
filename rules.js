@@ -10,8 +10,7 @@ module.exports = (app, db) => {
   const safe = (fn) => async (req, res) => {
     try { await ready(); await fn(req, res); } catch (e) {
       console.log("Rules error:", e.message);
-      const detail = String(e.code).startsWith("42") ? ": " + e.message : "";
-      res.status(500).json({ error: "Rules database error " + (e.code || e.name) + detail });
+      res.status(500).json({ error: "Ride rules are unavailable. Please try again." });
     }
   };
   const KEYS = ["nosmoke", "onebag", "nopets", "nofood", "ac"];
