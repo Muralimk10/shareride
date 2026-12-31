@@ -8,5 +8,5 @@ const cf = () => (cfPool ||= new Pool({ connectionString: globalThis.CF_ENV.HYPE
 module.exports = globalThis.CF_DB
   ? { query: (...a) => cf().query(...a), connect: () => cf().connect() }
   : process.env.DATABASE_URL
-  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 3 }) // Supabase
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: true }, max: 3 }) // Supabase
   : new Pool({ host: "localhost", port: 5432, user: "postgres", password: process.env.DB_PASSWORD, database: "share_ride" });

@@ -54,14 +54,14 @@ async function auth(signup) {
   if (password.length < 8) { if (er) er.textContent = 'Password must be at least 8 characters.'; return; }
   if (signup && !$('a')?.checked) { if (er) er.textContent = 'Confirm that you are 18 or older.'; return; }
   try {
-    me = await api('/api/' + (signup ? 'signup' : 'login'), { name, phone, password });
+    me = await api('/api/' + (signup ? 'signup' : 'login'), { name, phone, password, ageConfirmed: signup ? $('a').checked : undefined });
     enter();
   } catch (e) {
     if (er) er.textContent = e.message || 'Unable to sign in right now.';
   }
 }
 api('/api/me')
-  .then(u => { if (u) { me = u; login = () => {}; logged = true; shut(); } })
+  .then(u => { if (u) { me = u; logged = true; } })
   .catch(() => {});
 
 
@@ -79,7 +79,7 @@ list = async d => {
 };
 pick = i => {
   const r = data[k][i];
-  sheet(`<h2 style="margin-top:0">${r[0]}</h2>${map()}<div class="row"><div><b>${esc(from)} to ${to}</b><small>${r[2]}, ${r[4]}</small></div><b>₹${r[3]}</b></div>` + btn('Request seat', `book(${r[5]})`));
+  sheet(`<h2 style="margin-top:0">${r[0]}</h2><div class="row"><div><b>${esc(from)} to ${to}</b><small>${esc(r[2])}, ${esc(r[4])}</small></div><b>₹${r[3]}</b></div>` + btn('Request seat', `book(${r[5]})`));
 };
 book = async id => {
   try { await api('/api/bookings', { rideId: id }); msg('Request sent', 'Check Activity for approval.'); }
@@ -96,22 +96,53 @@ const act = async (id, a) => {
 trip = i => {
   const x = trips[i];
   sheet(`<h2 style="margin-top:0">${esc(x.from_place)} to ${esc(x.to_place)}</h2><small>${x.time} | ₹${x.price} | ${x.status}</small>` +
+    (x.status === 'accepted' ? btn('Chat', `openBookingChat(${x.id})`) : '') +
     (x.mine && x.status === 'waiting' ? btn('Accept request', `act(${x.id},'accept')`) : '') +
     (x.status !== 'cancelled' ? btn('Cancel booking', `act(${x.id},'cancel')`) : '') + btn('Close', 'shut()'));
 };
 
+async function openBookingChat(id) {
+  sheet('<h2>Ride chat</h2><div id="chat-messages"><small>Loading...</small></div><textarea id="chat-text" maxlength="500" placeholder="Message" aria-label="Message"></textarea><small id="chat-error" role="alert"></small><button class="main" id="chat-send">Send</button><button class="pill" id="chat-refresh">Refresh</button><button class="pill" onclick="shut()">Close</button>');
+  const box = $('chat-messages'), input = $('chat-text'), error = $('chat-error'), send = $('chat-send');
+  async function load() {
+    try {
+      const messages = await api(`/api/bookings/${id}/messages`);
+      if (!box.isConnected) return;
+      box.innerHTML = messages.map(m => `<div class="row"><div><b>${m.mine ? 'You' : esc(m.name)}</b><small>${esc(m.message)}</small></div></div>`).join('') || '<small>No messages yet.</small>';
+    } catch (e) { if (box.isConnected) error.textContent = e.message; }
+  }
+  $('chat-refresh').onclick = load;
+  send.onclick = async () => {
+    const message = input.value.trim();
+    if (!message || send.disabled) return;
+    send.disabled = true; error.textContent = '';
+    try { await api(`/api/bookings/${id}/messages`, { message }); input.value = ''; await load(); }
+    catch (e) { error.textContent = e.message; }
+    finally { send.disabled = false; }
+  };
+  await load();
+}
+
 const baseGo = go;
 go = async t => {
   baseGo(t);
-  if (tab === 'post') $('m').querySelector('.main').onclick = async () => {
-    const [f, dest, time, seats, price] = [...$('m').querySelectorAll('input,select')].map(e => e.value);
-    try {
-      await api('/api/rides', { type: k, from: f, to: dest, time, seats: parseInt(seats), price });
-      msg('Ride posted', 'Riders can now find it.');
-    } catch (e) { msg('Not posted', esc(e.message)); }
-  };
+  if (tab === 'post') {
+    const main = $('m'), action = main.querySelector('.main');
+    action.insertAdjacentHTML('beforebegin', '<label for="ride-category">Trip category</label><select id="ride-category"><option value="general">General</option><option value="women-only">Women Only (self-reported gender)</option><option value="tourist-trips">Tourist Trips</option><option value="temple-trips">Temple Trips</option><option value="airport-stations">Airport &amp; Stations</option></select>');
+    action.onclick = async () => {
+      const [f, dest, time, seats, price, category] = [...$('m').querySelectorAll('input,select')].map(e => e.value);
+      try {
+        await api('/api/rides', { type: k, from: f, to: dest, time, seats: parseInt(seats), price, category });
+        msg('Ride posted', 'Riders can now find it.');
+      } catch (e) { msg('Not posted', esc(e.message)); }
+    };
+  }
   if (tab === 'trips') {
-    const all = await api('/api/bookings').catch(() => []);
+    let all;
+    try { all = await api('/api/bookings'); } catch (e) {
+      if (tab === 'trips') $('m').innerHTML = `<h1>My trips</h1><small>${esc(e.message)}</small><button class="main" onclick="go('trips')">Try again</button>`;
+      return;
+    }
     if (tab !== 'trips') return;
     trips = all;
     baseGo();
@@ -126,7 +157,16 @@ go = async t => {
     const h1 = $('m').querySelector('h1');
     if (h1) h1.textContent = me ? me.name : 'Account';
     const out = [...$('m').querySelectorAll('.row')].find(e => (e.getAttribute('onclick') || '').includes('logged=false'));
-    if (out) out.onclick = async () => { try { await api('/api/logout', {}); } catch {} me = null; location.reload(); };
+    if (out) out.onclick = async () => { try { await api('/api/logout', {}); me = null; location.reload(); } catch (e) { msg('Could not log out', esc(e.message)); } };
   }
 };
-bell = () => msg('Notifications', 'Nothing new yet.');
+bell = async () => {
+  if (!me) return msg('Notifications', 'Log in to see your ride requests and updates.');
+  sheet('<h2>Notifications</h2><small>Loading...</small>');
+  try {
+    const items = await api('/api/bookings');
+    sheet('<h2>Notifications</h2>' + (items.length ? items.map(x =>
+      `<div class="row"><div><b>${esc(x.from_place)} to ${esc(x.to_place)}</b><small>${esc(x.mine ? 'Request from ' + x.passenger : 'Driver: ' + x.driver)} · ${esc(x.status)}</small></div></div>`
+    ).join('') : '<small>No ride updates yet.</small>') + btn('Close', 'shut()'));
+  } catch (e) { msg('Notifications unavailable', esc(e.message)); }
+};
